@@ -4,55 +4,90 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>ExpandRecipe-Improved</AssemblyName>
     <Description>ExpandRecipe Mod</Description>
-    <Version>1.0.2</Version>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>1.1.0</Version>
     <LangVersion>latest</LangVersion>
     <RootNamespace>ExpandRecipe</RootNamespace>
-    <!-- Disable AssemblyInfo generation to prevent conflicts if we missed any or for cleanliness -->
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GameDir)' == ''">
+    <GameDir>$(SCHEDULE_I_DIR)</GameDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <MelonDir>$(GameDir)\MelonLoader\net6</MelonDir>
+    <Il2CppDir>$(GameDir)\MelonLoader\Il2CppAssemblies</Il2CppDir>
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="Main.cs" />
+    <Compile Include="RecipeExpander.cs" />
+    <Compile Include="RecipePanel.cs" />
+    <Compile Include="ProductManagerAppPatch.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="MelonLoader">
-      <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\net6\MelonLoader.dll</HintPath>
+      <HintPath>$(MelonDir)\MelonLoader.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="0Harmony">
-      <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\net6\0Harmony.dll</HintPath>
+      <HintPath>$(MelonDir)\0Harmony.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Il2CppInterop.Runtime">
-        <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\net6\Il2CppInterop.Runtime.dll</HintPath>
-        <Private>False</Private>
+      <HintPath>$(MelonDir)\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Common">
+      <HintPath>$(MelonDir)\Il2CppInterop.Common.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(Il2CppDir)\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Il2CppScheduleOne.Core">
+      <HintPath>$(Il2CppDir)\Il2CppScheduleOne.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Il2CppFishNet.Runtime">
+      <HintPath>$(Il2CppDir)\Il2CppFishNet.Runtime.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Il2Cppmscorlib">
-        <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\Il2CppAssemblies\Il2Cppmscorlib.dll</HintPath>
-        <Private>False</Private>
+      <HintPath>$(Il2CppDir)\Il2Cppmscorlib.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-        <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\Il2CppAssemblies\UnityEngine.CoreModule.dll</HintPath>
-        <Private>False</Private>
+      <HintPath>$(Il2CppDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.UI">
-        <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\Il2CppAssemblies\UnityEngine.UI.dll</HintPath>
-        <Private>False</Private>
+      <HintPath>$(Il2CppDir)\UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(Il2CppDir)\UnityEngine.UIModule.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
-        <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\Il2CppAssemblies\UnityEngine.TextRenderingModule.dll</HintPath>
-        <Private>False</Private>
-    </Reference>
-    <Reference Include="Il2CppFishNet.Runtime">
-        <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\Il2CppAssemblies\Il2CppFishNet.Runtime.dll</HintPath>
-        <Private>False</Private>
-    </Reference>
-    <Reference Include="Il2CppScheduleOne.Core">
-        <HintPath>D:\Games\Schedule I - 0.4.5f1\MelonLoader\Il2CppAssemblies\Il2CppScheduleOne.Core.dll</HintPath>
-        <Private>False</Private>
+      <HintPath>$(Il2CppDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>False</Private>
     </Reference>
   </ItemGroup>
+
+  <Target Name="ValidateGameDir" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(GameDir)' == ''"
+           Text="GameDir is not set. Copy Directory.Build.props.example to Directory.Build.props and point it at your Schedule I folder, set the SCHEDULE_I_DIR environment variable, or pass -p:GameDir=&quot;...&quot; on the command line." />
+    <Error Condition="!Exists('$(Il2CppDir)')"
+           Text="'$(Il2CppDir)' does not exist. Install MelonLoader and launch the game once so that the Il2CppAssemblies are generated." />
+  </Target>
+
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\Mods" />
+  </Target>
 
 </Project>
