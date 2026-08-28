@@ -15,10 +15,10 @@ namespace ExpandRecipe
         private const string SlotName = "ExpandRecipe_Slot";
         private const string HeadingName = "ExpandRecipe_Heading";
         private const string HeadingText = "Expanded Recipe(s)";
-        private const float MaxIconSize = 46f;
-        private const float MinIconSize = 10f;
-        private const float SeparatorRatio = 0.55f;
-        private const float Spacing = 3f;
+        private static float MaxIconSize => Main.MaxIconSize.Value;
+        private static float MinIconSize => Main.MinIconSize.Value;
+        private static float SeparatorRatio => Main.SeparatorRatio.Value;
+        private static float Spacing => Main.IconSpacing.Value;
 
         public static void Clear(ProductAppDetailPanel panel)
         {
@@ -428,6 +428,12 @@ namespace ExpandRecipe
         {
             StringBuilder text = new StringBuilder();
             text.Append(recipe.Output.Item.Name);
+
+            if (!Main.ShowCostAndProfit.Value)
+            {
+                return text.ToString();
+            }
+
             text.Append("\nCost: $").Append(cost.ToString("F2"));
             text.Append("\nProfit: $").Append(profit.ToString("F2"));
             text.Append("\n-- Breakdown --");

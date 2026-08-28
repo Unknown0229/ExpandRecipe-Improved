@@ -4,7 +4,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>ExpandRecipe-Improved</AssemblyName>
     <Description>ExpandRecipe Mod</Description>
-    <Version>1.1.0</Version>
+    <Version>1.2.1</Version>
     <LangVersion>latest</LangVersion>
     <RootNamespace>ExpandRecipe</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
@@ -31,6 +31,10 @@
   <ItemGroup>
     <Reference Include="MelonLoader">
       <HintPath>$(MelonDir)\MelonLoader.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ModManager&amp;PhoneApp">
+      <HintPath>$(GameDir)\Mods\ModManager&amp;PhoneApp.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="0Harmony">
